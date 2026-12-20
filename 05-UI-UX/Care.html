@@ -1,0 +1,26 @@
+<!doctype html><html lang="ru"><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PRO HAIR · Care</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#faf5ec;color:#40221a;font:16px/1.5 system-ui}main{max-width:780px;padding:24px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}a{color:inherit}h1,h2{font:normal 40px Georgia;letter-spacing:-.04em}h2{font-size:26px;margin:12px 0}article{padding:24px;background:#fffcf8;border:1px solid #d5beb0;margin:20px 0}button,select,input{font:inherit;padding:12px;color:inherit;background:none;border:1px solid #b59886}button{cursor:pointer}button.active,button[type=submit]{color:white;background:#56132b}label{display:block;margin:16px 0}select,input{display:block;width:100%;margin-top:5px}small{color:#7d4237}#banner{padding:18px;background:#efdfce}strong{font:22px Georgia}p{white-space:pre-line}</style>
+<main><a href="index.html">BeautyStudio</a><header><a id="back">← PRO HAIR TALLINN</a><nav id="nav"></nav></header><h1 id="title"></h1><p id="banner"></p><form id="order" autocomplete="off"></form><article id="result" hidden aria-live="polite"></article></main>
+<script>
+const $=id=>document.getElementById(id),codes=['ru','et','en'],params=new URLSearchParams(location.search)
+let l=Math.max(0,codes.indexOf(params.get('lang'))),data={product:0,delivery:0,qty:1},done=false
+$('back').href=params.get('theme')==='Merlot'?'Merlot.html':'Espresso.html'
+const words=[
+'Домашний уход|Учебный заказ. Товары вымышлены. Без оплаты, отправки и ввода личных данных.|Выберите средство|Шампунь · 250 мл|Маска · 200 мл|Количество|Получение|По почте|Заберу в салоне|Доставка по почте. В рабочей версии потребуются получатель, адрес, индекс и контакт.|Tallinn · DEMO. Перед визитом согласуйте время с мастером.|Связаться с мастером в Instagram ↗|Проверить заказ|Подтвердить учебный заказ|Заказ смоделирован|Ничего не отправлено. В рабочей версии мастер проверит наличие и подтвердит условия.|Новый пример|Изменить|Условный адресат · Клиент А, Таллин|Условный адресат · Клиент Б, Тарту|Получатель для теста',
+'Kodune hooldus|Näidistellimus. Tooted on väljamõeldud. Makseid, saatmist ega isikuandmete sisestamist ei toimu.|Valige toode|Šampoon · 250 ml|Mask · 200 ml|Kogus|Kättesaamine|Postiga|Tulen salongi järele|Postiga saatmiseks on vaja saaja nime, aadressi, postiindeksit ja kontaktandmeid.|Tallinn · DEMO. Leppige aeg enne tulekut juuksuriga kokku.|Kirjuta Instagramis ↗|Kontrolli tellimust|Kinnita näidistellimus|Näidistellimus on valmis|Midagi ei saadetud. Päris tellimuse puhul kinnitab juuksur saadavuse ja tingimused.|Uus näide|Muuda|Näidisklient A · Tallinn|Näidisklient B · Tartu|Näidissaaja',
+'Home care|Demo order with fictional products. No payment, shipping or personal data entry.|Select a product|Shampoo · 250 ml|Mask · 200 ml|Quantity|Delivery|By post|Collect at the salon|Postal orders will require a recipient, address, postcode and contact details.|Tallinn · DEMO. Arrange a time with the stylist before visiting.|Contact the stylist on Instagram ↗|Review order|Confirm demo order|Order simulated|Nothing was sent. For real orders the stylist will confirm availability and terms.|New example|Edit|Sample recipient A · Tallinn|Sample recipient B · Tartu|Sample recipient'
+].map(x=>x.split('|'))
+let step=0
+function render(){
+let t=words[l];document.documentElement.lang=codes[l];$('title').textContent=t[0];$('banner').textContent=t[1]
+$('nav').innerHTML=codes.map((c,i)=>'<button class="'+(l===i?'active':'')+'" onclick="l='+i+';render()">'+c.toUpperCase()+'</button>').join('')
+function select(k,name,start){return '<label>'+t[name]+'<select id="'+k+'">'+[0,1].map(i=>'<option value="'+i+'" '+(data[k]===i?'selected':'')+'>'+t[start+i]+'</option>').join('')+'</select></label>'}
+let info='<p>'+t[9+data.delivery]+'</p>'+(data.delivery?'<span>Demo · Instagram</span>':'')
+let summary='<article><h2>'+t[3+data.product]+' × '+data.qty+'</h2>'+t[7+data.delivery]+(data.delivery?'':' · '+t[18+data.recipient])+info+'</article>'
+$('order').innerHTML=step===0?'<article>'+select('product',2,3)+'<label>'+t[5]+'<input type="number" id="qty" value="'+data.qty+'" required min="1" max="99"></label>'+select('delivery',6,7)+(data.delivery?'':select('recipient',20,18))+info+'</article><button type="submit">'+t[12]+'</button>':step===1?summary+'<button type="button" onclick="step=0;render()">'+t[17]+'</button> <button type="submit">'+t[13]+'</button>':'<h2>'+t[14]+'</h2><p>'+t[15]+'</p>'+summary+'<button type="button" onclick="resetDemo()">'+t[16]+'</button>'
+for(const k of ['product','delivery','recipient','qty'])if($(k))$(k).oninput=e=>{data[k]=Number(e.target.value);if(k==='delivery')render()}
+}
+$('order').onsubmit=e=>{e.preventDefault();if(step<2)step++;render()}
+function resetDemo(){data={product:0,delivery:0,recipient:0,qty:1};step=0;render()}
+resetDemo()
+</script></html>

@@ -1,0 +1,50 @@
+<!doctype html><html lang="ru"><meta name="robots" content="noindex"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BeautyStudio · Карточка мастера</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f3eb;color:#402221;font:16px/1.5 system-ui;margin:0}main{max-width:970px;margin:auto;padding:3vw}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}strong,h1,h2{font:normal 30px Georgia,serif}h1{font-size:42px;margin:6px 0}h2{font-size:26px;margin:0 0 16px}small{font-size:13px;color:#795952}.sheet{margin:18px 0;padding:24px;border-radius:20px;background:#fffdfa;border:1px solid #e6d9cd}.hero{background:#50152a;color:#fff4ea}.hero small{color:#edd3c7}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:15px}p{margin:6px 0 13px}input,textarea,select,button{font:inherit;color:inherit;background:#fcf9f4;border:1px solid #d5beb2;border-radius:10px;padding:12px;max-width:100%}input:not([type=checkbox]),textarea,select{width:100%;margin:5px 0 12px}input[type=checkbox]{width:20px;height:20px;vertical-align:middle;accent-color:#59132c}button{cursor:pointer;background:#59132c;color:white}button.alt{background:transparent;color:#59132c}.badge{display:inline-flex;align-items:center;gap:7px}.badge:before{content:'';width:13px;height:13px;border-radius:50%;background:var(--dot,#267352)}label{display:block;margin:7px 0}img{max-width:100%;max-height:160px;border-radius:10px}img:not([src]){display:none}summary{cursor:pointer;padding:12px 0}#paper{display:none}output{display:block;margin-top:12px;color:#59132c}.stats{border-top:1px solid #825365;margin-top:18px;padding-top:18px}@media print{@page{size:A4;margin:16mm}body{background:white;color:black;font:12pt Arial}main{display:none}#paper{display:block}.ruled{background:none;border-bottom:1px solid #888;height:10mm}#paper h2{margin:8mm 0 2mm;font-size:15pt}}
+</style>
+<main><a href="index.html">BeautyStudio</a><header><strong>PRO HAIR <small>TALLINN</small></strong><button onclick="window.print()">Печать пустого бланка</button></header>
+<p><small>Демо владельца · Вымышленные данные. Изменения действуют до закрытия или обновления страницы. Используйте только тестовые фото.</small></p>
+<section class="sheet hero"><small>КАРТОЧКА КЛИЕНТА　 /　 001</small><h1>Анна К.</h1>
+<p><small>Последний визит</small><br><span id="last">12.12.2026 · Окрашивание корней и стрижка</span></p>
+<div class="grid"><div><small>Формула</small><p id="lastFormula">Смесь А · учебная запись</p></div><div><small>Пожелания на следующий раз</small><p id="lastWish">Сохранить длину, обсудить более тёплый оттенок.</p></div></div>
+<small>Заметка мастера</small><p id="lastNote">Перед стрижкой согласовать длину у лица.</p>
+<div class="grid stats"><div><small>Последняя оплата</small><br>Сумма скрыта</div><div><small>Всего визитов</small><br><span id="total">2</span></div><div><small>Выручка за весь период</small><br>Сумма скрыта</div><div><small>Покупки</small><br>Шампунь для окрашенных волос</div></div></section>
+<section class="sheet"><h2>Профиль и предпочтения</h2><div class="grid"><label><input type="checkbox" checked> <span class="badge">Постоянный клиент</span></label>
+<label><span class="badge" id="dot" style="--dot:#909090">Отметка мастера</span><select onchange="document.getElementById('dot').style.setProperty('--dot',this.value)"><option value="#909090">Без отметки</option><option value="#b68600">Пора связаться</option><option value="#777">Давно не было</option><option value="#b52d34">Больше года</option></select></label></div>
+<div class="grid"><label>Любимый напиток<input value="Кофе с молоком"></label><label>Общение<select><option>По настроению</option><option>Предпочитает тишину</option><option>Любит беседу</option></select></label></div>
+<label>Другие пожелания<input placeholder="Например, удобнее вечером"></label>
+<details><summary>История визитов</summary><div id="history"><p>12.12.2026 · Окрашивание корней и стрижка</p><p>24.10.2026 · Стрижка</p></div></details></section>
+<form class="sheet" id="visitForm" autocomplete="off"><h2>Новый визит</h2><div class="grid"><label>Дата<input type="date" id="date" required></label><label>Услуга<input id="service" required placeholder="Название процедуры"></label></div>
+<label>Формула окрашивания<textarea rows="2" id="formula" placeholder="Если применялась"></textarea></label>
+<label>Пожелания на будущее<textarea rows="2" id="wish"></textarea></label>
+<label>Примечания мастера<textarea rows="2" id="note"></textarea></label>
+<div class="grid"><label>Фото до · по желанию<input type="file" accept="image/jpeg,image/png,image/webp"><img alt="До"></label><label>Фото после · по желанию<input type="file" accept="image/jpeg,image/png,image/webp"><img alt="После"></label></div>
+<div class="row"><label><input type="checkbox" id="manual"> Перенесено с бумажного бланка</label><button>Добавить в демо</button></div><output id="msg" aria-live="polite"></output></form></main>
+<div id="paper"><strong>PRO HAIR　 /　 Бланк визита</strong><p>Код клиента ______________________　 Дата ______________</p><p>Услуга __________________________　 Мастер _____________</p><h2>Формула</h2><div class="ruled"></div><div class="ruled"></div><div class="ruled"></div><div class="ruled"></div><div class="ruled"></div><h2>Пожелания на следующий визит</h2><div class="ruled"></div><div class="ruled"></div><div class="ruled"></div><div class="ruled"></div><h2>Примечания и предпочтения</h2><div class="ruled"></div><div class="ruled"></div><div class="ruled"></div><div class="ruled"></div><p>Оплата ______________　 Покупки _________________________</p><p>□ Перенесено в систему　 Дата __________　 Подпись __________</p></div>
+<script>
+const el=id=>document.getElementById(id)
+let latest='2026-12-12'
+for(const input of document.querySelectorAll('input[type=file]'))input.onchange=()=>{
+ const img=input.nextElementSibling
+ if(img.hasAttribute('src'))URL.revokeObjectURL(img.src)
+ img.removeAttribute('src')
+ if(input.files[0])img.src=URL.createObjectURL(input.files[0])
+}
+el('visitForm').onsubmit=e=>{
+ e.preventDefault()
+ const date=el('date').value, title=date.split('-').reverse().join('.')+' · '+el('service').value.trim()
+ if(!el('service').value.trim())return
+ const item=document.createElement('details'),head=document.createElement('summary')
+ head.textContent=title+(el('manual').checked?' · С бумаги':'')
+ item.append(head)
+ for(const [id,name,key] of [['formula','Формула','lastFormula'],['wish','Пожелания','lastWish'],['note','Примечания','lastNote']]){
+ const value=el(id).value.trim()||'—',p=document.createElement('p')
+ p.textContent=name+' — '+value;item.append(p)
+ if(date>=latest)el(key).textContent=value
+ }
+ for(const img of document.querySelectorAll('form img[src]')){item.append(img.cloneNode());img.removeAttribute('src')}
+ if(date>=latest){latest=date;el('last').textContent=title}
+ el('history').prepend(item);el('total').textContent=Number(el('total').textContent)+1
+ e.target.reset();el('msg').textContent='Визит добавлен только в демо. При обновлении страницы изменения исчезнут.'
+}
+</script></html>

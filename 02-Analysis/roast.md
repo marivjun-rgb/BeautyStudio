@@ -42,3 +42,8 @@
 
 [Итоги интервью и решения](decisions.md)
 
+
+
+---
+
+[← BeautyStudio](../README.md)
